@@ -10,11 +10,11 @@ CREATE TABLE items (
 
 CREATE TABLE stock_movements (
     id VARCHAR(255) PRIMARY KEY,
-    item_id BIGINT NOT NULL REFERENCES items(id),
+    item_id VARCHAR(255) NOT NULL REFERENCES items(id),
     type VARCHAR(20) NOT NULL CHECK (type IN ('IN', 'OUT', 'ADJUSTMENT')),
     quantity_delta NUMERIC(15, 3) NOT NULL,
     reference_type VARCHAR(40) NOT NULL,
-    reference_id BIGINT NOT NULL,
+    reference_id VARCHAR(255) NOT NULL,
     note TEXT,
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
@@ -25,7 +25,7 @@ CREATE TABLE sellable_products (
     name VARCHAR(150) NOT NULL,
     price NUMERIC(15, 2) NOT NULL CHECK (price >= 0),
     fulfillment_type VARCHAR(20) NOT NULL CHECK (fulfillment_type IN ('DIRECT_ITEM', 'RECIPE')),
-    direct_item_id BIGINT REFERENCES items(id),
+    direct_item_id VARCHAR(255) REFERENCES items(id),
     is_active BOOLEAN NOT NULL DEFAULT TRUE,
     CONSTRAINT chk_sellable_product_fulfillment CHECK (
         (fulfillment_type = 'DIRECT_ITEM' AND direct_item_id IS NOT NULL)
@@ -35,8 +35,8 @@ CREATE TABLE sellable_products (
 
 CREATE TABLE recipe_items (
     id VARCHAR(255) PRIMARY KEY,
-    product_id BIGINT NOT NULL REFERENCES sellable_products(id),
-    item_id BIGINT NOT NULL REFERENCES items(id),
+    product_id VARCHAR(255) NOT NULL REFERENCES sellable_products(id),
+    item_id VARCHAR(255) NOT NULL REFERENCES items(id),
     quantity_per_unit NUMERIC(15, 3) NOT NULL CHECK (quantity_per_unit > 0),
     UNIQUE (product_id, item_id)
 );
@@ -51,8 +51,8 @@ CREATE TABLE sales_orders (
 
 CREATE TABLE sales_order_items (
     id VARCHAR(255) PRIMARY KEY,
-    order_id BIGINT NOT NULL REFERENCES sales_orders(id),
-    product_id BIGINT NOT NULL REFERENCES sellable_products(id),
+    order_id VARCHAR(255) NOT NULL REFERENCES sales_orders(id),
+    product_id VARCHAR(255) NOT NULL REFERENCES sellable_products(id),
     quantity NUMERIC(15, 3) NOT NULL CHECK (quantity > 0),
     unit_price NUMERIC(15, 2) NOT NULL CHECK (unit_price >= 0)
 );
