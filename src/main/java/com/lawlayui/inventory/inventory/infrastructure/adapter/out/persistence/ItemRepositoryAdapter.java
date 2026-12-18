@@ -24,6 +24,11 @@ public class ItemRepositoryAdapter implements ItemRepository{
     }
 
     @Override
+    public Boolean existsById(String id) {
+        return itemJpaEntityRepository.existsById(id);
+    }
+
+    @Override
     public List<Item> findAll(int page, int size, String sortBy, String direction) {
         Sort.Direction sortDirection = Sort.Direction.fromString(direction);
         Sort sort = Sort.by(sortDirection, sortBy);

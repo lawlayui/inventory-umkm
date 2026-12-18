@@ -8,6 +8,7 @@ import com.lawlayui.inventory.inventory.domain.Item;
 public interface ItemRepository {
     Optional<Item> findById(String id);
     Optional<Item> findBySku(String sku);
+    Boolean existsById(String id);
     List<Item> findAll(int page, int size, String sortBy, String direction);
 
     Item save(Item item);
