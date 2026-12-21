@@ -36,9 +36,6 @@ public class StockMovement {
         if (itemId == null || itemId.isBlank()) {
             throw new IllegalArgumentException("item id must not be null or blank");
         }
-        if (quantityDelta.signum() < 0) {
-            throw new IllegalArgumentException("quantity delta cannot be negative");
-        }
         if (referenceType == null || referenceType.isBlank()) {
             throw new IllegalArgumentException("reference type must not be null or blank");
         }
@@ -52,6 +49,7 @@ public class StockMovement {
         this.itemId = itemId;
         this.type = type;
         this.quantityDelta = quantityDelta;
+        this.referenceType = referenceType;
         this.referenceId = referenceId;
         this.note = note;
         this.createdAt = createdAt;

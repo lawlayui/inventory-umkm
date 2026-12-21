@@ -25,10 +25,9 @@ public record CreateItemRequest(
 
     @NotNull
     @Positive
-    BigDecimal reorder_point,
+    BigDecimal reorderPoint,
 
     @NotNull
     @Positive
-    BigDecimal intial_stock
-
+    BigDecimal initialStock
 ) {}

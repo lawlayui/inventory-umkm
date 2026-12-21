@@ -3,8 +3,6 @@ package com.lawlayui.inventory.inventory.infrastructure.adapter.out.persistence;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
-import com.lawlayui.inventory.inventory.domain.Item;
-
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -38,7 +36,7 @@ public class StockMovementJpaEntity {
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "item_id", nullable = false)
-    private Item item;
+    private ItemJpaEntity item;
 
     @Enumerated(EnumType.STRING)
     @Column(length = 20, nullable = false)

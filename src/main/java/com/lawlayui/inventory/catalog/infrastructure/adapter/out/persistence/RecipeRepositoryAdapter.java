@@ -56,6 +56,20 @@ public class RecipeRepositoryAdapter implements RecipeRepository{
     }
 
     @Override
+    public List<Recipe> findByProductId(String id) {
+        return recipeJpaEntityRepository.findBySellableProductJpaEntity_Id(id).stream()
+            .map((recipeJpaEntity) -> {
+                return Recipe.reconstitute(
+                    recipeJpaEntity.getId(),
+                    recipeJpaEntity.getSellableProductJpaEntity().getId(),
+                    recipeJpaEntity.getItemId(),
+                    recipeJpaEntity.getQuantityPerUnit()
+                );
+            })
+            .toList();
+    }
+
+    @Override
     public Recipe save(Recipe recipe) {
         RecipeJpaEntity recipeJpaEntity = new RecipeJpaEntity(
             recipe.getId(),

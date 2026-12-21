@@ -7,6 +7,7 @@ import com.lawlayui.inventory.inventory.application.port.in.StockAdjustmentUseCa
 import com.lawlayui.inventory.inventory.application.port.in.CreateItemUseCase;
 import com.lawlayui.inventory.inventory.application.port.in.DeductStockUseCase;
 import com.lawlayui.inventory.inventory.application.port.in.GetAllItemUseCase;
+import com.lawlayui.inventory.inventory.application.port.in.GetAllStockMovementUseCase;
 import com.lawlayui.inventory.inventory.application.port.in.GetItemByIdUseCase;
 import com.lawlayui.inventory.inventory.application.port.in.RecordIncomingStockUseCase;
 import com.lawlayui.inventory.inventory.application.port.in.UpdateReorderPointUseCase;
@@ -15,6 +16,7 @@ import com.lawlayui.inventory.inventory.application.port.out.StockMovementReposi
 import com.lawlayui.inventory.inventory.application.services.CreateItemService;
 import com.lawlayui.inventory.inventory.application.services.DeductStockService;
 import com.lawlayui.inventory.inventory.application.services.GetAllItemService;
+import com.lawlayui.inventory.inventory.application.services.GetAllStockMovementService;
 import com.lawlayui.inventory.inventory.application.services.GetItemByIdService;
 import com.lawlayui.inventory.inventory.application.services.RecordIncomingStockService;
 import com.lawlayui.inventory.inventory.application.services.StockAdjustmentService;
@@ -55,5 +57,10 @@ public class InventoryBeanConfiguration {
     @Bean
     UpdateReorderPointUseCase updateReorderPointUseCase(ItemRepository itemRepository) {
         return new UpdateReorderPointService(itemRepository);
+    }
+
+    @Bean
+    GetAllStockMovementUseCase getAllStockMovementUseCase(StockMovementRepository stockMovementRepository) {
+        return new GetAllStockMovementService(stockMovementRepository);
     }
 }

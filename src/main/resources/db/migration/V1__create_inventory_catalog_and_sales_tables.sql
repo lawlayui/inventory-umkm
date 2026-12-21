@@ -5,7 +5,7 @@ CREATE TABLE items (
     unit VARCHAR(32) NOT NULL,
     reorder_point NUMERIC(15, 3) NOT NULL DEFAULT 0 CHECK (reorder_point >= 0),
     current_stock NUMERIC(15, 3) NOT NULL DEFAULT 0,
-    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    updated_at TIMESTAMP NOT NULL DEFAULT NOW()
 );
 
 CREATE TABLE stock_movements (
@@ -16,7 +16,7 @@ CREATE TABLE stock_movements (
     reference_type VARCHAR(40) NOT NULL,
     reference_id VARCHAR(255) NOT NULL,
     note TEXT,
-    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    created_at TIMESTAMP NOT NULL DEFAULT NOW()
 );
 
 CREATE TABLE sellable_products (
@@ -46,7 +46,7 @@ CREATE TABLE sales_orders (
     order_number VARCHAR(64) NOT NULL UNIQUE,
     status VARCHAR(20) NOT NULL CHECK (status IN ('COMPLETED', 'CANCELLED')),
     total_amount NUMERIC(15, 2) NOT NULL CHECK (total_amount >= 0),
-    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    created_at TIMESTAMP NOT NULL DEFAULT NOW()
 );
 
 CREATE TABLE sales_order_items (

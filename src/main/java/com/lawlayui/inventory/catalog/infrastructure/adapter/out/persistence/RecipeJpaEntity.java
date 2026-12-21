@@ -26,7 +26,7 @@ public class RecipeJpaEntity {
     private String id;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "product_id", nullable = false, unique = true)
+    @JoinColumn(name = "product_id", nullable = false)
     private SellableProductJpaEntity sellableProductJpaEntity;
 
     @Column(name = "item_id", nullable = false)

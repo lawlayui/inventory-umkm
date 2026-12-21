@@ -27,7 +27,7 @@ public class Item {
             throw new IllegalArgumentException("quantity cannot be negative");
         }
 
-        this.currentStock.add(quantity);
+        this.currentStock = this.currentStock.add(quantity);
         this.updatedAt = LocalDateTime.now();
     }
 

@@ -2,13 +2,13 @@ package com.lawlayui.inventory.catalog.infrastructure.adapter.in.web.request;
 
 import java.math.BigDecimal;
 
-import com.lawlayui.inventory.catalog.application.port.in.CreateSellableProductCommand;
+import com.lawlayui.inventory.catalog.application.port.in.CreateSellableProductDirectItemCommand;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 
-public record CreateSellableProductRequest(
+public record CreateSellableProductDirectItemRequest(
     @NotNull
     @NotBlank
     String sku,
@@ -23,23 +23,17 @@ public record CreateSellableProductRequest(
 
     @NotNull
     @NotBlank
-    String fulfillmentType,
-
-
-    @NotNull
-    @NotBlank
-    String directItemId,
+    String directItem,
 
     @NotNull
     Boolean isActive
 ) {
-    public CreateSellableProductCommand toCommand() {
-        return new CreateSellableProductCommand(
+    public CreateSellableProductDirectItemCommand toCommand() {
+        return new CreateSellableProductDirectItemCommand(
             sku,
             name,
             price,
-            fulfillmentType,
-            directItemId,
+            directItem,
             isActive
         );
     }

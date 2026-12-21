@@ -14,7 +14,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 @Entity
-@Table(name = "sellable_produccts")
+@Table(name = "sellable_products")
 @Getter
 @Setter
 @NoArgsConstructor

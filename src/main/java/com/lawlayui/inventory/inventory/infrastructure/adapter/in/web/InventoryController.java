@@ -75,8 +75,8 @@ public class InventoryController {
             createItemRequest.sku(),
             createItemRequest.name(),
             createItemRequest.unit(),
-            createItemRequest.reorder_point(),
-            createItemRequest.intial_stock()
+            createItemRequest.reorderPoint(),
+            createItemRequest.initialStock()
         ));
 
         return ResponseEntity.status(HttpStatus.CREATED).body(Map.of("id: ", id));
